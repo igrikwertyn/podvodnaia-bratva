@@ -1,0 +1,82 @@
+{
+  "images": [
+    {
+      "id": "anya",
+      "name": "Аня — автор блога",
+      "file": "anya.jpg",
+      "url": "/img/anya.jpg"
+    },
+    {
+      "id": "seahorse-comic",
+      "name": "Секретный агент кораллового рифа — комикс о морском коньке",
+      "file": "seahorse-comic.jpg",
+      "url": "/img/seahorse-comic.jpg"
+    },
+    {
+      "id": "hero",
+      "name": "Главная иллюстрация подводного мира",
+      "file": "hero.png",
+      "url": "/img/hero.png"
+    },
+    {
+      "id": "mascot",
+      "name": "Осьминожка Ося",
+      "file": "mascot.png",
+      "url": "/img/mascot.png"
+    },
+    {
+      "id": "anglerfish",
+      "name": "Удильщик",
+      "file": "anglerfish.png",
+      "url": "/img/anglerfish.png"
+    },
+    {
+      "id": "blobfish",
+      "name": "Рыба-капля",
+      "file": "blobfish.png",
+      "url": "/img/blobfish.png"
+    },
+    {
+      "id": "sunfish",
+      "name": "Рыба-луна",
+      "file": "sunfish.png",
+      "url": "/img/sunfish.png"
+    },
+    {
+      "id": "seahorse",
+      "name": "Морской конёк",
+      "file": "seahorse.png",
+      "url": "/img/seahorse.png"
+    },
+    {
+      "id": "pufferfish",
+      "name": "Рыба-шар",
+      "file": "pufferfish.png",
+      "url": "/img/pufferfish.png"
+    },
+    {
+      "id": "comic-1",
+      "name": "Комикс: поверхность океана",
+      "file": "comic1.png",
+      "url": "/img/comic1.png"
+    },
+    {
+      "id": "comic-2",
+      "name": "Комикс: глубина 1 000 метров",
+      "file": "comic2.png",
+      "url": "/img/comic2.png"
+    },
+    {
+      "id": "comic-3",
+      "name": "Комикс: морской снег",
+      "file": "comic3.png",
+      "url": "/img/comic3.png"
+    },
+    {
+      "id": "comic-4",
+      "name": "Комикс: дно океана",
+      "file": "comic4.png",
+      "url": "/img/comic4.png"
+    }
+  ]
+}

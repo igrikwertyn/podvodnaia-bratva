@@ -1,0 +1,12 @@
+node_modules
+dist
+.netlify/*
+!.netlify/features
+.env
+.env.*
+!.env.example
+.agents/
+.aws/
+.codex/
+CLAUDE.local.md
+/photo_*.jpg
