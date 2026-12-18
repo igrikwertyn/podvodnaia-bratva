@@ -1,4 +1,4 @@
-import { VIDEO } from "../content";
+import { VIDEO } from "../settings";
 
 export default function VideoPlayer() {
   const url = VIDEO.url.trim();
@@ -16,6 +16,10 @@ export default function VideoPlayer() {
   try {
     parsed = new URL(url, window.location.origin);
   } catch {
+    return <p>Некорректная ссылка на видео.</p>;
+  }
+
+  if (!url || !["http:", "https:"].includes(parsed.protocol)) {
     return <p>Некорректная ссылка на видео.</p>;
   }
 
@@ -37,7 +41,7 @@ export default function VideoPlayer() {
           )?.[1];
 
     if (id) {
-      embedUrl = https://www.youtube-nocookie.com/embed/${id};
+      embedUrl = `https://www.youtube-nocookie.com/embed/${id}`;
     }
   }
 
@@ -48,7 +52,7 @@ export default function VideoPlayer() {
       parsed.searchParams.get("id");
 
     if (id) {
-      embedUrl = https://drive.google.com/file/d/${id}/preview;
+      embedUrl = `https://drive.google.com/file/d/${id}/preview`;
     }
   }
 
@@ -70,7 +74,7 @@ export default function VideoPlayer() {
   if (/\.(mp4|webm|ogg|ogv)$/i.test(parsed.pathname)) {
     return (
       <video
-        src={url}
+        src={url.startsWith("/") && !url.startsWith("//") ? `${import.meta.env.BASE_URL}${url.slice(1)}` : url}
         controls
         playsInline
         preload="metadata"
