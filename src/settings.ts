@@ -3,3 +3,8 @@ export const TEST_URL = "https://docs.google.com/forms/d/e/1FAIpQLSeP3wIll0L8ubV
 
 /** Вставь обычную ссылку на YouTube: youtube.com/watch?v=... или youtu.be/... */
 export const VIDEO_URL = "";
+
+export const VIDEO = {
+  title = "Видео-визитка",
+  url:
+};

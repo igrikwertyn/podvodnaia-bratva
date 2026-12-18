@@ -1,38 +1,110 @@
 import { VIDEO } from "../content";
-import { VIDEO_URL } from "../settings";
-
-function youtubeId(url: string) {
-  try {
-    const parsed = new URL(url);
-    if (parsed.hostname === "youtu.be") return parsed.pathname.slice(1);
-    if (parsed.hostname.endsWith("youtube.com")) return parsed.searchParams.get("v") ?? parsed.pathname.split("/").at(-1);
-  } catch {
-    return null;
-  }
-  return null;
-}
 
 export default function VideoPlayer() {
-  const id = youtubeId(VIDEO_URL.trim());
+  const url = VIDEO.url.trim();
 
-  if (!id) {
+  const style = {
+    width: "100%",
+    aspectRatio: "16 / 9",
+    border: "none",
+    borderRadius: "16px",
+    background: "#000",
+  };
+
+  let parsed: URL;
+
+  try {
+    parsed = new URL(url, window.location.origin);
+  } catch {
+    return <p>Некорректная ссылка на видео.</p>;
+  }
+
+  const host = parsed.hostname;
+  let embedUrl = "";
+
+  // YouTube
+  if (
+    host === "youtube.com" ||
+    host.endsWith(".youtube.com") ||
+    host === "youtu.be"
+  ) {
+    const id =
+      host === "youtu.be"
+        ? parsed.pathname.split("/")[1]
+        : parsed.searchParams.get("v") ||
+          parsed.pathname.match(
+            /\/(?:embed|shorts|live)\/([^/]+)/
+          )?.[1];
+
+    if (id) {
+      embedUrl = https://www.youtube-nocookie.com/embed/${id};
+    }
+  }
+
+  // Google Диск
+  else if (host === "drive.google.com") {
+    const id =
+      parsed.pathname.match(/\/file\/d\/([^/]+)/)?.[1] ||
+      parsed.searchParams.get("id");
+
+    if (id) {
+      embedUrl = https://drive.google.com/file/d/${id}/preview;
+    }
+  }
+
+  // Встроенный плеер
+  if (embedUrl) {
     return (
-      <div className="video-placeholder card" role="status">
-        <p aria-hidden="true">🎬</p>
-        <h3>Видео ещё не добавлено</h3>
-        <p>Вставь ссылку на YouTube в <code>src/settings.ts</code> — здесь сразу появится обычный плеер.</p>
-      </div>
+      <iframe
+        src={embedUrl}
+        title={VIDEO.title}
+        style={style}
+        allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+        allowFullScreen
+        loading="lazy"
+      />
     );
   }
 
-  return (
-    <div className="player player--embed">
-      <iframe
-        src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0`}
-        title={VIDEO.title}
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        allowFullScreen
+  // Прямые ссылки на видео
+  if (/\.(mp4|webm|ogg|ogv)$/i.test(parsed.pathname)) {
+    return (
+      <video
+        src={url}
+        controls
+        playsInline
+        preload="metadata"
+        style={style}
       />
+    );
+  }
+
+  // Яндекс Диск и другие внешние сервисы
+  return (
+    <div
+      style={{
+        ...style,
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: "16px",
+        color: "#fff",
+        textAlign: "center",
+      }}
+    >
+      <span style={{ fontSize: "48px" }}>🎬</span>
+
+      <h3>{VIDEO.title}</h3>
+
+      <a
+        href={["http:", "https:"].includes(parsed.protocol) ? url : "#"}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="btn btn--sand btn--big"
+      >
+        ▶ Смотреть видео
+      </a>
     </div>
   );
 }
