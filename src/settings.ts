@@ -5,6 +5,6 @@ export const TEST_URL = "https://docs.google.com/forms/d/e/1FAIpQLSeP3wIll0L8ubV
 export const VIDEO_URL = "";
 
 export const VIDEO = {
-  title = "Видео-визитка",
-  url:
+  title: "Видео-визитка",
+  url: "https://disk.yandex.ru/i/eTqqoC0Y2vvSJw",
 };
