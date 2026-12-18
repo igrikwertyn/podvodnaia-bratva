@@ -17,7 +17,7 @@ export const AUTHOR = {
 };
 
 export const VIDEO = {
-  title: "Видео-визитка: топ-5 удивительных рыб",
+  title: "Видео-визитка",
 };
 
 export type Fish = {
