@@ -6,6 +6,7 @@ import Home from "./pages/Home";
 import Top5 from "./pages/Top5";
 import Comic from "./pages/Comic";
 import Quiz from "./pages/Quiz";
+import Experiment from "./pages/Experiment";
 import About from "./pages/About";
 import NotFound from "./pages/NotFound";
 
@@ -36,6 +37,7 @@ export default function App() {
           <Route path="/top-5" element={<Top5 />} />
           <Route path="/comic" element={<Comic />} />
           <Route path="/quiz" element={<Quiz />} />
+          <Route path="/experiment" element={<Experiment />} />
           <Route path="/about" element={<About />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

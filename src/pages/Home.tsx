@@ -28,6 +28,13 @@ const SECTIONS = [
     tag: "Пройти тест",
   },
   {
+    to: "/experiment",
+    title: "Тест на плавучесть",
+    text: "Проведи опыт с водой, ракушками и пластиком.",
+    image: "/img/seahorse.png",
+    tag: "Провести опыт",
+  },
+  {
     to: "/about",
     title: "О проекте",
     text: "Кто пишет этот блог и как отправить автору письмо.",
@@ -74,7 +81,13 @@ export default function Home() {
           <img src={cdn(AUTHOR.image, 480)} alt="Аня — автор блога, в океанариуме" width={240} height={320} />
           <div>
             <h2>Слово автора</h2>
-            <p className="big-text">{AUTHOR.greeting}</p>
+            <p className="big-text">{AUTHOR.greeting.opening}</p>
+            <p className="big-text">
+              {AUTHOR.greeting.introStart}<strong>«{SITE.name}»</strong>{AUTHOR.greeting.introEnd}
+            </p>
+            {AUTHOR.greeting.paragraphs.map((paragraph) => (
+              <p className="big-text" key={paragraph}>{paragraph}</p>
+            ))}
             <p className="greet__sign">— {AUTHOR.name}, {AUTHOR.role}</p>
           </div>
         </div>

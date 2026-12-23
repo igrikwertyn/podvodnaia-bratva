@@ -1,7 +1,8 @@
+import type { ReactNode } from "react";
 import Bubbles from "./Bubbles";
 import Wave from "./Wave";
 
-export default function PageHead({ eyebrow, title, lead }: { eyebrow: string; title: string; lead: string }) {
+export default function PageHead({ eyebrow, title, lead }: { eyebrow: string; title: string; lead: ReactNode }) {
   return (
     <section className="page-head">
       <Bubbles />
