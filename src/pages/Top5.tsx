@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import PageHead from "../components/PageHead";
 import VideoPlayer from "../components/VideoPlayer";
+import { CARTOON } from "../settings";
 import { FISH, VIDEO, type Fish } from "../content";
 import { cdn, srcSet } from "../img";
 
@@ -57,6 +58,11 @@ export default function Top5() {
         <h2 className="section-title">🎬 {VIDEO.title}</h2>
         <VideoPlayer />
         <p className="muted center">Нажми ▶, чтобы включить видео.</p>
+      </section>
+
+      <section id="cartoon" className="container video-section">
+        <h2 className="section-title">{CARTOON.title}</h2>
+        <VideoPlayer video={CARTOON} />
       </section>
 
       <section className="container fish-list">

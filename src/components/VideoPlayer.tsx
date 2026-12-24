@@ -1,7 +1,7 @@
 import { VIDEO } from "../settings";
 
-export default function VideoPlayer() {
-  const url = VIDEO.url.trim();
+export default function VideoPlayer({ video = VIDEO }: { video?: typeof VIDEO }) {
+  const url = video.url.trim();
 
   const style = {
     width: "100%",
@@ -61,7 +61,7 @@ export default function VideoPlayer() {
     return (
       <iframe
         src={embedUrl}
-        title={VIDEO.title}
+        title={video.title}
         style={style}
         allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
         allowFullScreen
@@ -75,6 +75,7 @@ export default function VideoPlayer() {
     return (
       <video
         src={url.startsWith("/") && !url.startsWith("//") ? `${import.meta.env.BASE_URL}${url.slice(1)}` : url}
+        aria-label={video.title}
         controls
         playsInline
         preload="metadata"
@@ -99,7 +100,7 @@ export default function VideoPlayer() {
     >
       <span style={{ fontSize: "48px" }}>🎬</span>
 
-      <h3>{VIDEO.title}</h3>
+      <h3>{video.title}</h3>
 
       <a
         href={["http:", "https:"].includes(parsed.protocol) ? url : "#"}

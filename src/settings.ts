@@ -3,6 +3,11 @@ export const TEST_URL = "https://docs.google.com/forms/d/e/1FAIpQLSeP3wIll0L8ubV
 
 /** Ссылка на YouTube, Google Диск, Яндекс Диск или MP4/WebM. */
 
+export const CARTOON = {
+  title: "Тайны глубины — операция «Тимка и агент рифа»",
+  url: "/video/FISH_final.mp4",
+};
+
 export const VIDEO = {
   title: "Видео-визитка",
   url: "https://disk.yandex.ru/i/eTqqoC0Y2vvSJw",
